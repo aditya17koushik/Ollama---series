@@ -1,0 +1,24 @@
+from ollama import chat
+from pathlib import Path
+
+# Pass in the path to the image
+path = input('Please enter the path to the image: ')
+
+#base64
+# img = base64.b64encode(Path(path).read_bytes()).decode()
+
+# or the raw bytes
+# img = Path(path).read_bytes()
+
+response = chat(
+  model='gemma3',
+  messages=[
+    {
+      'role': 'user',
+      'content': 'What is in this image? Be concise.',
+      'images': [path],
+    }
+  ],
+)
+
+print(response.message.content)
